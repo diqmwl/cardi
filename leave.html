@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>카디 탈퇴하기</title>
+<link rel="icon" href="icon.png">
+<style>
+:root { color-scheme: light dark; --ink: #191f28; --sub: #4e5968; --bg: #fff; --line: #e5e8eb; --main: #3c52b4; --on: #fff; --red: #c62f3e; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f2f4f6; --sub: #b0b8c1; --bg: #17171c; --line: #333d4b; --main: #8fb0ff; --on: #17171c; --red: #ff8a94; } }
+body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--ink); background: var(--bg);
+  font: 1.0625rem/1.7 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+h1 { font-size: 1.625rem; line-height: 1.4; }
+h2 { margin: 2.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 1.25rem; line-height: 1.5; }
+p { margin: .75rem 0; }
+.sub, li { color: var(--sub); }
+ol, ul { margin: .75rem 0; padding-left: 1.4rem; }
+a { color: var(--main); }
+button { display: block; width: 100%; min-height: 3.25rem; margin: 1rem 0 0; padding: .75rem 1rem; border: 0; border-radius: .875rem;
+  background: var(--main); color: var(--on); font-family: inherit; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
+button.red { background: var(--red); }
+button.plain { background: none; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: default; }
+#ask, #end { margin: 1.25rem 0; outline: none; padding: 1.25rem; border: 1px solid var(--line); border-radius: .875rem; }
+#ask h2, #end h2 { margin: 0 0 .5rem; padding: 0; border: 0; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>카디 탈퇴하기</h1>
+<section id="ask" hidden tabindex="-1">
+<h2>이 Google 계정으로 쓴 카디를 지울까요?</h2>
+<p class="sub">서버의 가계부와 영수증 사진이 바로 지워지고 되돌릴 수 없어요</p>
+<button class="red" id="yes">모두 지우고 탈퇴하기</button>
+<button class="plain" id="no">그만두기</button>
+</section>
+<section id="end" hidden tabindex="-1" aria-live="polite">
+<h2 id="said"></h2>
+<p class="sub" id="more"></p>
+</section>
+<p>앱을 이미 지웠어도 여기에서 카디 계정과 서버의 기록을 지울 수 있어요. 카디에 로그인할 때 쓴 곳을 골라주세요.</p>
+
+<h2>카카오로 로그인했어요</h2>
+<p>카카오에서 카디와 연결을 끊으면 저절로 탈퇴돼요</p>
+<ol>
+<li>카카오톡 더보기 &gt; 설정 &gt; 카카오계정 &gt; 계정 이용으로 가요. <a href="https://accounts.kakao.com/" rel="noreferrer">카카오계정 홈페이지</a>의 계정 이용도 같아요.</li>
+<li>연결된 서비스에서 카디를 골라요</li>
+<li>연결 해제를 눌러요</li>
+</ol>
+
+<h2>Google로 로그인했어요</h2>
+<p>어느 계정인지 확인하려고 Google 로그인을 한 번 해요. 바로 지우지 않고 한 번 더 물어봐요.</p>
+<button id="google">Google로 확인하기</button>
+
+<h2>Apple로 로그인했어요</h2>
+<p>아이폰에 카디를 다시 받아 같은 Apple 계정으로 로그인한 뒤 앱에서 탈퇴해주세요. 어려우면 <a href="mailto:alsrn420505@naver.com">alsrn420505@naver.com</a>으로 알려주세요.</p>
+
+<h2>카디 앱이 있어요</h2>
+<p>전체 &gt; 설정 &gt; 내 계정에서 탈퇴를 누르세요. 폰 안의 기록도 함께 지워져요.</p>
+
+<h2>무엇이 지워지나요</h2>
+<ul>
+<li>회원 번호와 로그인한 기록</li>
+<li>서버에 잠가서 둔 가계부와 영수증 사진</li>
+<li>보낸 문의와 받은 답</li>
+</ul>
+<p class="sub">서버를 맡긴 곳의 백업에는 잠근 채로 일주일까지 남았다가 지워져요. 폰 안의 기록은 앱을 지우면 사라져요.</p>
+<p class="sub">가족과 같이 쓰기에 올린 결제는 계정과 따로 두어서 여기에서는 지워지지 않아요. 지우려면 앱에서 탈퇴하거나 가족 모임에서 먼저 나가주세요. 아무도 쓰지 않는 모임은 400일이 지나면 지워요.</p>
+<p><a href="privacy.html">개인정보 처리방침</a></p>
+<noscript><p>Google로 확인하려면 브라우저에서 자바스크립트를 켜주세요</p></noscript>
+<script>
+const client = "239736391143-c4fdnh74ck0qk5guq99lcm8um5ong1rm.apps.googleusercontent.com", server = "https://qhcwfluxnjkpkjkuktie.supabase.co/functions/v1/cardi-login";
+const $ = (id) => document.getElementById(id), here = location.origin + location.pathname;
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const once = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+const show = (id) => { for (const x of ["ask", "end"]) $(x).hidden = x !== id; if (id) $(id).focus(); };
+const say = (said, more) => { $("said").textContent = said; $("more").textContent = more; show("end"); };
+
+$("google").onclick = async () => {
+  const nonce = once(), state = once();
+  sessionStorage.setItem("leave", JSON.stringify({ nonce, state }));
+  const sent = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(nonce)));
+  location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+    client_id: client, redirect_uri: here, response_type: "id_token", scope: "openid", nonce: sent, state, prompt: "select_account" });
+};
+
+const back = new URLSearchParams(location.hash.slice(1));
+if (back.has("id_token") || back.has("error")) {
+  // 증표가 주소와 방문 기록에 남지 않게 바로 뺀다
+  history.replaceState(null, "", here);
+  let mine = {};
+  try { mine = JSON.parse(sessionStorage.getItem("leave")) ?? {}; } catch {}
+  sessionStorage.removeItem("leave");
+  const token = back.get("id_token");
+  if (back.get("error") === "access_denied") show(null);
+  else if (!token || !mine.state || back.get("state") !== mine.state) say("확인하지 못했어요", "Google로 확인하기를 다시 눌러주세요");
+  else {
+    show("ask");
+    $("no").onclick = () => show(null);
+    $("yes").onclick = async () => {
+      $("yes").disabled = $("no").disabled = true;
+      $("yes").textContent = "지우고 있어요";
+      try {
+        const r = await fetch(server, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "erase", via: "google", token, nonce: mine.nonce }) });
+        const got = await r.json();
+        if (got.gone === true) say("탈퇴했어요", "서버의 가계부와 영수증 사진을 모두 지웠어요");
+        else if (got.gone === false) say("이 계정으로 만든 카디가 없어요", "이미 탈퇴했거나 다른 계정으로 로그인했을 수 있어요");
+        else if (got.error === "who") say("확인한 지 오래됐어요", "Google로 확인하기를 다시 눌러주세요");
+        else throw 0;
+      } catch {
+        $("yes").disabled = $("no").disabled = false;
+        $("yes").textContent = "다시 지우기";
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
